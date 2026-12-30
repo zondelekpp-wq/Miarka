@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miarka</title>
+<meta name="description" content="Pomiar, materiały i oferta na ogrodzenie">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2c6a3d">
+<meta name="apple-mobile-web-app-title" content="Miarka">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171c1d);--ink:light-dark(#1f2729,#eef2f0);--mut:light-dark(#566265,#a5b1b0);--line:light-dark(#d5dbdb,#3a4446);--soft:light-dark(#f0f3f1,#222a2b);--grass:#2c6a3d;--or:light-dark(#c93f08,#ff8a55);--orb:#c93f08}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.1;margin:0}h1{font-size:32px}h2{font-size:22px}h3{font-size:17px}p{margin:0}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--orb);flex:none}
+label{display:block;font-size:14px;color:var(--mut)}label>input,label>select,label>textarea{color:var(--ink);font-size:16px;margin-top:3px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;color:var(--ink)}label.ck>input{margin:0}
+button,.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600;cursor:pointer}
+.go{background:var(--orb);border-color:var(--orb);color:#fff}.txt{border:0;background:none;color:var(--or);padding:8px 4px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding:18px 16px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st{display:grid;gap:16px;align-content:start}.mut{color:var(--mut)}.warn{background:light-dark(#fff0e8,#3a2318);padding:10px 12px;border-radius:6px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:500}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#1f2729;display:flex;justify-content:center}
+nav button{flex:1;max-width:220px;min-height:60px;border:0;border-radius:0;background:none;color:#cfd8d6}nav button.on{background:var(--grass);color:#fff}
+#toast{position:fixed;z-index:9;left:50%;bottom:76px;transform:translateX(-50%);background:#1f2729;color:#fff;padding:12px 18px;border-radius:6px;width:max-content;max-width:90vw}#toast:empty{display:none}
+.job{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}
+.job svg{width:110px;height:76px;border-radius:6px;display:block}.job b{font-size:18px}.late{color:var(--or);font-weight:600}
+@media(max-width:600px){.job{grid-template-columns:76px minmax(0,1fr)}.job svg{width:76px;height:60px}.job .n{grid-column:2;text-align:left}.g3.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.field{background:var(--grass);color:#fff}.field svg{display:block;width:100%;height:clamp(230px,42vh,440px)}
+.nums{display:flex;flex-wrap:wrap;gap:4px 26px;padding:10px 16px 14px}.nums b{font-size:24px;display:block;line-height:1.1}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}.tabs button{flex:1 0 auto;border:0;border-radius:0;background:none;padding:10px 12px}.tabs .on{box-shadow:inset 0 -4px var(--orb)}
+.side{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:10px}.op{background:var(--soft);border-radius:6px;padding:10px;display:grid;gap:8px}
+.big{font-size:32px;font-weight:700;line-height:1.1}
+@media(min-width:940px){.two{display:grid;grid-template-columns:minmax(0,1fr) 520px;min-height:calc(100vh - 60px)}.two .field{min-height:100%}.stick{position:sticky;top:0}.field svg{height:min(66vh,620px)}}
+</style></head><body>
+<main id="app"></main>
+<nav aria-label="Główne"><button data-v="zlecenia">Zlecenia</button><button data-v="tropy">Tropy</button><button data-v="cennik">Cennik i firma</button></nav>
+<div id="toast" role="status"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden aria-label="Kopia zapasowa">
+<script>
+{
+const $=s=>document.querySelector(s),KEY='miarka1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0};
+const f=(n,d=2)=>n.toLocaleString('pl-PL',{maximumFractionDigits:d});
+const zl=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date()),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const pd=s=>s?s.split('-').reverse().join('.'):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const L=i=>i<26?String.fromCharCode(65+i):'A'+String.fromCharCode(65+i-26);
+
+const ST=['Nowe','Pomiar','Oferta wysłana','Montaż','Gotowe','Odpuszczone'];
+const TY={panel:['Panele ogrodzeniowe',2.5],siatka:['Siatka',2.5],przeslo:['Przęsła stalowe lub aluminiowe',2.5],bloczki:['Bloczki z przęsłami',3]};
+const OP={pr:['Brama przesuwna',4],dw:['Brama dwuskrzydłowa',4],fu:['Furtka',1]};
+/* klucz: nazwa, jednostka, koszt, cena dla klienta (przykładowe) */
+const PR0={panel:['Panel ogrodzeniowy','szt.',95,130],slupek:['Słupek','szt.',45,65],obejma:['Obejma montażowa','szt.',3,5],deska:['Podmurówka, deska betonowa','szt.',40,60],lacznik:['Łącznik podmurówki','szt.',12,18],siatka:['Siatka','mb',22,32],drut:['Drut naciągowy','mb',.8,1.3],zastrzal:['Zastrzał','szt.',35,55],przeslo:['Przęsło gotowe','szt.',420,620],pustak:['Bloczek słupkowy 20 cm','szt.',14,22],daszek:['Daszek na słupek','szt.',45,70],worek:['Beton suchy, worek 25 kg','szt.',9,14],beton:['Beton na ławę','m³',380,480],robota:['Montaż ogrodzenia','mb',35,70],pr:['Brama przesuwna z montażem','szt.',4200,6200],dw:['Brama dwuskrzydłowa z montażem','szt.',2400,3700],fu:['Furtka z montażem','szt.',900,1400],napr:['Napęd do bramy przesuwnej','kpl.',1500,2300],nadw:['Napęd do bramy dwuskrzydłowej','kpl.',1900,2900],garaz:['Brama garażowa z montażem','szt.',3800,5500],domofon:['Wideodomofon z montażem','kpl.',900,1500],demontaz:['Demontaż starego ogrodzenia','mb',10,20],dojazd:['Dojazd','km',1.2,2]};
+const EXTRA=['garaz','domofon','demontaz','dojazd'];
+const CH=['Granice działki potwierdzone z klientem','Klient wskazał przebieg kabli, wody i gazu','Kolor RAL potwierdzony na piśmie','Kierunek otwierania bramy i furtki ustalony (do wewnątrz działki)','Zasilanie do napędu przygotowane','Materiał sprawdzony ze specyfikacją','Dojazd dla auta i miejsce na materiał','Zdjęcia przed rozpoczęciem','Zdjęcia po zakończeniu','Piloty, klucze i instrukcje przekazane'];
+const M='https://zlecenia-budowlane.muratordom.pl/';
+const LEADS=[
+['Łukta koło Ostródy','1160 m siatki 151–180 cm i brama wjazdowa, w ciągu 3 miesięcy','2027-01-03',M+'zapytanie-o-montaz-ogrodzenia-1160mb-lukta-18607428',1],
+['Borcz (pomorskie)','101–200 m, beton i siatka, furtka, brama','2027-01-03',M+'kupie-ogrodzenie-panelowe-101-200mb-borcz-18606439'],
+['Toruń','11–25 m, metalowe, furtka, brama, demontaż starego','2027-01-04',M+'zakup-ogrodzenia-panelowego-11-25mb-torun-18610193'],
+['Maksymilianowo','11–25 m, betonowe, furtka i brama','2027-01-05',M+'zapytanie-o-montaz-ogrodzenia-11-25mb-maksymilianowo-18613351'],
+['Janowiec Wielkopolski','26–50 m betonowego, furtka, brama, automatyka','2027-01-05',M+'zlecenie-na-montaz-ogrodzenia-26-50mb-janowiec-wielkopolski-18614392'],
+['Nowe Miasto Lubawskie','51–100 m paneli, automatyka','2027-01-05',M+'zapytanie-o-montaz-ogrodzenia-51-100mb-nowe-miasto-lubawskie-18615294'],
+['Morąg','101–200 m paneli, brama','2027-01-05',M+'zlece-montaz-ogrodzenia-101-200mb-morag-18614859'],
+['Bydgoszcz, 26–50 m','metal i beton, furtka, brama wjazdowa, automatyka, montaż','2027-01-06',M+'zakupie-ogrodzenie-panelowe-26-50mb-bydgoszcz-18617576'],
+['Bydgoszcz, 101–200 m','furtka, brama, montaż; w tytule panele, w opisie siatka','2027-01-06',M+'zakupie-ogrodzenie-panelowe-101-200mb-bydgoszcz-18616691'],
+['Skierniewice','brama segmentowa z napędem, nr ZAP/MTESK/2026/022430 (szukać po numerze)','2027-01-06','https://www.eurobudowa.pl/przetargi/kategoria/12/ogrodzenia-bramy/',1],
+['Polonisz','101–200 m paneli, furtka, brama','2027-01-07',M+'zlecenie-na-montaz-ogrodzenia-101-200mb-polonisz-18622404'],
+['Łódź','101–200 m metalowego, furtka, brama','2027-01-07',M+'dam-zlecenie-na-montaz-ogrodzenia-101-200mb-lodz-18622296'],
+['Płock','101–200 m paneli','2027-01-07',M+'zlecenie-na-montaz-ogrodzenia-101-200mb-plock-18621194'],
+['31 WOG Zgierz','remonty budynków i ogrodzenia, m.in. Gostynin i Łódź; do godz. 10:00, podpis elektroniczny. Sprawdzić, czy ogrodzenie jest osobną częścią','2027-01-07','https://platformazakupowa.pl/transakcja/1423699',1],
+['Poznań, zakład opiekuńczo-leczniczy','wymiana ogrodzenia z bramą i montaż drugiej bramy; oferta mailem do godz. 12:00','2027-01-08','https://www.mogilenska.pl/artykul/zolirm-iv-250-30-2026-zapytanie-ofertowe-na-1-demontaz-starego-ogrodzenia-wraz-z-brama-i-montaz-nowego-oraz-2-dostawa-i',1],
+['Kiszkowo koło Gniezna','wymiana ogrodzenia; szczegóły po płatnym logowaniu','2027-01-14','https://www.eurobudowa.pl/przetargi/13420209/wymiana-ogrodzenia/',1]];
+
+const newJob=o=>Object.assign({id:uid(),name:'',phone:'',addr:'',status:'Nowe',next:'',mont:'',note:'',link:'',type:'panel',h:1.5,sp:2.5,board:true,closed:false,sides:[{len:10,turn:90,ops:[]}],extras:[],check:{},vat:23,rabat:0,zal:30,wazna:14,termin:'do uzgodnienia',det:false,no:'',upd:Date.now()},o);
+const fresh=()=>({firm:{name:'',addr:'',phone:'',mail:'',nip:''},own:false,set:{fi:30,dep:80,bag:12,law:25},pr:Object.fromEntries(Object.entries(PR0).map(([k,v])=>[k,{c:v[2],s:v[3]}])),taken:{},gone:{},jobs:[newJob({id:'przyklad',upd:0,name:'Przykład: działka przy domu',addr:'Bydgoszcz',status:'Pomiar',closed:true,sides:[{len:22,turn:90,ops:[{k:'fu',pos:3,w:1},{k:'pr',pos:6,w:4,auto:true}]},{len:30,turn:90,ops:[]},{len:22,turn:90,ops:[]},{len:30,turn:90,ops:[]}]})]});
+let S=fresh(),v='zlecenia',cur=null,tab='pomiar',q='',fil='',zys=false,stored=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.jobs){const d=fresh();S={...d,...s,pr:{...d.pr,...s.pr},set:{...d.set,...s.set},firm:{...d.firm,...s.firm}}}localStorage.setItem(KEY+'t','1')}catch(e){stored=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false;toast('Nie udało się zapisać na tym urządzeniu. Pobierz kopię zapasową.')}};
+let tt;const toast=m=>{$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)};
+const J=()=>S.jobs.find(j=>j.id===cur);
+
+/* geometria */
+const geo=j=>{let x=0,y=0,a=0;const pts=[[0,0]],dirs=[];for(const s of j.sides){dirs.push(a);x+=s.len*Math.cos(a);y+=s.len*Math.sin(a);pts.push([x,y]);a+=num(s.turn)*Math.PI/180}return{pts,dirs,end:a,gap:Math.hypot(x,y)}};
+const area=j=>{const p=geo(j).pts;let s=0;for(let i=0;i<p.length-1;i++)s+=p[i][0]*p[i+1][1]-p[i+1][0]*p[i][1];return Math.abs(s/2)};
+const calc=j=>{
+  const sp=Math.max(.3,num(j.sp)),N=j.sides.length,touched=new Set(),runs=[],warn=[];let total=0,inner=0,bays=0,fence=0;const op={pr:0,dw:0,fu:0,napr:0,nadw:0};
+  const node=i=>j.closed&&i===N?0:i;
+  j.sides.forEach((s,i)=>{total+=s.len;let c=0;
+    const add=(a,b)=>{const g=b-a;if(g<.05)return;const n=Math.max(1,Math.ceil(g/sp-.01));fence+=g;bays+=n;inner+=n-1;if(a<.05)touched.add(node(i));if(b>s.len-.05)touched.add(node(i+1));runs.push({i,a,b,n,last:g-(n-1)*sp,sp})};
+    for(const o of [...s.ops].sort((a,b)=>a.pos-b.pos)){
+      if(o.pos<c-.001||o.pos+o.w>s.len+.001)warn.push(`Bok ${L(i)}: ${OP[o.k][0].toLowerCase()} nachodzi na coś albo wystaje poza bok. Popraw położenie.`);
+      add(c,Math.min(o.pos,s.len));c=Math.max(c,o.pos+o.w);op[o.k]++;if(o.auto&&o.k!=='fu')op['na'+o.k]++;
+      const min=o.k==='fu'?1:2.6;if(o.w<min)warn.push(`Bok ${L(i)}: ${o.k==='fu'?'furtka':'brama'} ${f(o.w)} m jest za wąska. Od 1.12.2026 wymagane jest co najmniej ${f(min)} m w świetle (§ 38 warunków technicznych). Przy prostych ogrodzeniach może jeszcze działać okres przejściowy, więc sprawdź przed zamówieniem.`);
+      if(o.k==='pr'&&Math.max(o.pos,s.len-o.pos-o.w)<1.5*o.w)warn.push(`Bok ${L(i)}: brama przesuwna może nie mieć gdzie odjechać. Zwykle potrzeba obok około ${f(1.5*o.w,1)} m, dokładnie podaje producent.`)}
+    add(c,s.len)});
+  if(num(j.h)>2.2)warn.push('Ogrodzenie powyżej 2,20 m trzeba zgłosić w urzędzie przed budową (art. 29 Prawa budowlanego).');
+  else if(j.type==='panel')warn.push('Panele z wystającymi drutami montuj ostrym końcem w dół: ostre zakończenia są zakazane poniżej 2,2 m (§ 36).');
+  const g=geo(j).gap;if(j.closed&&g>.3)warn.push(`Boki nie schodzą się o ${f(g)} m. Sprawdź długości i kąty.`);
+  const posts=inner+touched.size,ends=j.closed?0:[0,N].filter(n=>touched.has(n)).length;
+  let corners=0;j.sides.forEach((s,i)=>{if((i<N-1||j.closed)&&Math.abs(num(s.turn))>20&&touched.has(node(i+1)))corners++});
+  const hole=posts*Math.PI*(S.set.fi/200)**2*S.set.dep/100,bags=Math.ceil(hole*1000/Math.max(1,S.set.bag)-1e-6),mat=[],m=(k,q)=>q>0&&mat.push([k,q]);
+  if(j.type==='bloczki'){m('przeslo',bays);m('pustak',posts*Math.ceil(num(j.h)/.2-.01));m('daszek',posts);m('beton',Math.ceil(fence*S.set.law/100*S.set.dep/100*10)/10)}
+  else{if(j.type==='panel'){m('panel',bays);m('obejma',posts*(num(j.h)>1.55?4:3))}
+    if(j.type==='przeslo')m('przeslo',bays);
+    if(j.type==='siatka'){m('siatka',Math.ceil(fence));m('drut',Math.ceil(fence*(num(j.h)>1.55?4:3)*1.05));m('zastrzal',corners*2+ends)}
+    m('slupek',posts);if(j.board){m('deska',bays);m('lacznik',posts)}m('worek',bags)}
+  const li=(k,q)=>({k,n:PR0[k][0],u:PR0[k][1],q,s:q*S.pr[k].s,c:q*S.pr[k].c}),mats=mat.map(x=>li(...x));
+  if(fence>0)mats.push(li('robota',Math.round(fence*100)/100));
+  const gates=['pr','napr','dw','nadw','fu'].filter(k=>op[k]).map(k=>li(k,op[k]));
+  const ex=j.extras.map(e=>({n:e.n,u:e.u,q:e.q,s:e.q*e.s,c:e.q*e.c}));
+  const sum=(a,k)=>a.reduce((t,x)=>t+x[k],0),all=[...mats,...gates,...ex],before=sum(all,'s'),net=before*(1-num(j.rabat)/100),cost=sum(all,'c'),vat=Math.round(net*num(j.vat))/100;
+  return{total,fence,bays,posts,runs,warn,hole,mats,gates,ex,before,net,cost,vat,gross:Math.round(net*100)/100+vat}};
+
+const planSVG=(j,W=800,H=520,small,light)=>{const {pts,dirs}=geo(j),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),pad=small?14:62,bw=Math.max(...xs)-mx,bh=Math.max(...ys)-my,k=Math.min((W-2*pad)/(bw||.01),(H-2*pad)/(bh||.01),small?1e3:60),ox=(W-bw*k)/2-mx*k,oy=(H-bh*k)/2-my*k,P=p=>[p[0]*k+ox,p[1]*k+oy],bg=light?'#eef4ee':'#2c6a3d',ink=light?'#1f2729':'#fff',or=light?'#c93f08':'#ffa25e';
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Plan ogrodzenia"><rect width="${W}" height="${H}" fill="${bg}"/>`;
+  if(j.closed)s+=`<polygon points="${pts.map(p=>P(p).join()).join(' ')}" fill="${light?'#d5e6d6':'#3d8150'}"/>`;
+  const at=(i,d)=>P([pts[i][0]+d*Math.cos(dirs[i]),pts[i][1]+d*Math.sin(dirs[i])]),ln=(a,b,c,w,x='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+  const c=calc(j);for(const r of c.runs){s+=ln(at(r.i,r.a),at(r.i,r.b),ink,small?4:4);if(!small)for(let n=0;n<=r.n;n++){const p=at(r.i,Math.min(r.b,r.a+n*r.sp));s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${ink}"/>`}}
+  let mid=[0,0];pts.forEach(p=>{const z=P(p);mid[0]+=z[0]/pts.length;mid[1]+=z[1]/pts.length});
+  const T=(x,y,t,c,z=17)=>`<text x="${x}" y="${y}" fill="${c}" font-family="Barlow,Segoe UI,Roboto,sans-serif" font-size="${z}" font-weight="600" text-anchor="middle" dominant-baseline="middle">${t}</text>`;
+  j.sides.forEach((d,i)=>{const n=[Math.sin(dirs[i]),-Math.cos(dirs[i])],m=at(i,d.len/2),sg=((m[0]-mid[0])*n[0]+(m[1]-mid[1])*n[1])>=-1e-6?1:-1;
+    for(const o of d.ops){const a=at(i,o.pos),b=at(i,o.pos+o.w);s+=ln(a,b,or,small?6:9);if(!small)s+=T((a[0]+b[0])/2-n[0]*sg*26,(a[1]+b[1])/2-n[1]*sg*20,o.k==='fu'?'furtka':'brama',or,15)}
+    if(!small)s+=T(m[0]+n[0]*sg*36,m[1]+n[1]*sg*24,`${L(i)} ${f(d.len)} m`,ink)});
+  return s+'</svg>'};
+
+/* widoki */
+const fld=(l,p,val,x='')=>`<label>${l}<input id="${p.replace(/\W/g,'_')}" data-b="${p}" value="${esc(val)}" ${x}></label>`;
+const nf=(l,p,val)=>fld(l,p,String(val??'').replace('.',','),'data-n inputmode="decimal"');
+const sel=(l,p,val,o)=>`<label>${l}<select id="${p.replace(/\W/g,'_')}" data-b="${p}" data-r>${o.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(val)?' selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+const ck=(l,p,val)=>`<label class="ck"><input type="checkbox" id="${p.replace(/\W/g,'_')}" data-b="${p}" data-r${val?' checked':''}>${l}</label>`;
+const vList=()=>{const t=today(),open=S.jobs.filter(j=>!['Gotowe','Odpuszczone'].includes(j.status)),due=open.filter(j=>j.next&&j.next<=t).length;
+  return `<div class="w st"><div class="row sp"><h1>Zlecenia</h1><button class="go" data-a="new">Nowe zlecenie</button></div>
+  <p class="${due?'late':'mut'}">${due?`Do odezwania się dziś: ${due}`:'Na dziś nie ma zaległych telefonów.'}</p>${stored?'':'<p class="warn">To urządzenie nie pozwala zapisywać danych. Zanim zamkniesz stronę, pobierz kopię w zakładce Cennik i firma.</p>'}
+  <div class="g2"><label>Szukaj<input id="q" value="${esc(q)}" placeholder="nazwisko, adres, telefon"></label><label>Etap<select id="fil"><option value="">W toku</option>${ST.map(s=>`<option${fil===s?' selected':''}>${s}</option>`).join('')}</select></label></div><div id="list">${list()}</div></div>`};
+const list=()=>{const t=today(),a=S.jobs.filter(j=>(fil?j.status===fil:q||!['Gotowe','Odpuszczone'].includes(j.status))&&(!q||[j.name,j.addr,j.phone,j.note].join(' ').toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>(a.next||'9').localeCompare(b.next||'9')||b.upd-a.upd);
+  return a.map(j=>{const c=calc(j);return `<button class="job" data-a="open" data-id="${esc(j.id)}">${planSVG(j,110,76,1)}<span><b>${esc(j.name||'Bez nazwy')}</b><br><span class="mut">${esc(j.addr)}${j.addr?' · ':''}${esc(j.status)}</span>${j.next?`<br><span class="${j.next<=t?'late':'mut'}">Odezwać się: ${pd(j.next)}</span>`:''}${j.mont?`<br><span class="mut">Montaż: ${pd(j.mont)}</span>`:''}</span><span class="n">${j.status==='Nowe'?'<span class="mut">do pomiaru</span>':`<b>${zl(c.gross)}</b><br><span class="mut">brutto, ${f(c.total)} m</span>`}</span></button>`}).join('')||'<p class="mut">Tu jeszcze nic nie ma. Dodaj zlecenie albo zajrzyj do Tropów.</p>'};
+const vLeads=()=>{const a=LEADS.filter(l=>l[2]>=today()&&!S.taken[l[3]]).sort((a,b)=>a[2].localeCompare(b[2]));return `<div class="w st"><h1>Tropy</h1><p class="mut">Ogłoszenia i przetargi znalezione 30 grudnia 2026. Po terminie same znikają. Kontakt idzie przez portal i może być płatny.</p>
+  <div>${a.map(l=>`<div class="row sp" style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="flex:1 1 300px"><h3>${esc(l[0])}${l[4]?' <span class="mut">(firma lub przetarg)</span>':''}</h3><p>${esc(l[1])}</p><p class="${l[2]<=plus(2)?'late':'mut'}">do ${pd(l[2])}</p></div><div class="row"><a href="${esc(l[3])}" target="_blank" rel="noopener" style="color:var(--or);padding:10px 4px">Ogłoszenie</a><button data-a="take" data-id="${esc(l[3])}">Biorę</button></div></div>`).join('')||'<p>Wszystkie tropy są już wzięte albo po terminie.</p>'}</div></div>`};
+const vSet=()=>`<div class="w st"><h1>Cennik i firma</h1>
+  ${S.own?'':'<div class="warn st" style="gap:8px"><p><b>Ceny poniżej są przykładowe.</b> Wpisz swoje, a potem potwierdź. Do tego czasu oferta ma dopisek „wersja robocza”.</p><div><button class="go" data-a="own">To już moje ceny</button></div></div>'}
+  <h2>Dane na ofercie</h2><div class="g2">${fld('Nazwa firmy','S.firm.name',S.firm.name)}${fld('Adres','S.firm.addr',S.firm.addr)}${fld('Telefon','S.firm.phone',S.firm.phone,'type="tel"')}${fld('E-mail','S.firm.mail',S.firm.mail,'type="email"')}${fld('NIP','S.firm.nip',S.firm.nip,'inputmode="numeric"')}</div>
+  <h2>Ceny netto</h2><table><thead><tr><th>Pozycja</th><th style="width:27%">Mój koszt</th><th style="width:27%">Dla klienta</th></tr></thead><tbody>${Object.entries(PR0).map(([k,p])=>`<tr><td>${p[0]}<br><span class="mut">za ${p[1]}</span></td>${['c','s'].map(x=>`<td><input id="p_${k}_${x}" data-b="S.pr.${k}.${x}" data-n inputmode="decimal" aria-label="${p[0]}, ${x==='c'?'koszt':'cena'}" value="${String(S.pr[k][x]).replace('.',',')}"></td>`).join('')}</tr>`).join('')}</tbody></table>
+  <h2>Fundamenty</h2><div class="g2">${nf('Średnica dołka, cm','S.set.fi',S.set.fi)}${nf('Głębokość, cm','S.set.dep',S.set.dep)}${nf('Beton z worka 25 kg, litry','S.set.bag',S.set.bag)}${nf('Szerokość ławy, cm','S.set.law',S.set.law)}</div>
+  <h2>Kopia i drugi sprzęt</h2><p>Dane są zapisane tylko na tym urządzeniu. Pobierz plik i wczytaj go na telefonie lub komputerze, a zlecenia się połączą.</p><div class="row"><button data-a="exp">Pobierz kopię</button><button data-a="imp">Wczytaj kopię</button></div></div>`;
+const TURN=[[90,'w prawo'],[-90,'w lewo'],[0,'prosto'],[45,'lekko w prawo'],[-45,'lekko w lewo'],['x','inny kąt']];
+const vJob=()=>{const j=J();return `<div class="two"><section class="field"><div class="stick"><div class="row sp" style="padding:10px 16px"><button data-a="back" style="background:none;color:#fff;border-color:#8fb89a">Wróć</button><b id="ttl">${esc(j.name||'Nowe zlecenie')}</b></div><div id="plan"></div><div class="nums" id="nums"></div></div></section>
+  <section><div class="tabs">${[['pomiar','Pomiar'],['mat','Materiały'],['oferta','Oferta'],['montaz','Montaż']].map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}" aria-pressed="${tab===k}">${n}</button>`).join('')}</div><div class="w st">${{pomiar:tPom,mat:tMat,oferta:tOf,montaz:tMon}[tab](j)}</div></section></div>`};
+const tPom=j=>`<div class="g2">${fld('Klient','j.name',j.name)}${fld('Telefon','j.phone',j.phone,'type="tel"')}${fld('Adres','j.addr',j.addr)}${sel('Etap','j.status',j.status,ST.map(s=>[s,s]))}${fld('Odezwać się','j.next',j.next,'type="date"')}${fld('Data montażu','j.mont',j.mont,'type="date"')}</div>
+  ${/^https:\/\//.test(j.link)?`<a href="${esc(j.link)}" target="_blank" rel="noopener" style="color:var(--or)">Otwórz ogłoszenie</a>`:''}
+  <label>Notatka<textarea id="j_note" data-b="j.note" rows="2">${esc(j.note)}</textarea></label>
+  <h2>Ogrodzenie</h2>${sel('Rodzaj','j.type',j.type,Object.entries(TY).map(([k,x])=>[k,x[0]]))}<div class="g2">${nf('Wysokość od ziemi, m','j.h',j.h)}${nf('Rozstaw słupków, m','j.sp',j.sp)}</div>${j.type==='bloczki'?'':ck('Podmurówka z desek betonowych','j.board',j.board)}
+  <h2>Boki</h2><div id="warn" class="st" style="gap:8px"></div>
+  ${j.sides.map((s,i)=>{const pre=TURN.some(t=>t[0]===s.turn)&&!s.x;return `<div class="side"><div class="row sp"><h3>Bok ${L(i)}</h3>${j.sides.length>1?`<button class="txt" data-a="delS" data-i="${i}">Usuń bok</button>`:''}</div><div class="g2">${nf('Długość, m',`j.sides.${i}.len`,s.len)}<label>Potem skręca<select id="t${i}" data-turn="${i}">${TURN.map(t=>`<option value="${t[0]}"${(pre?s.turn:'x')===t[0]?' selected':''}>${t[1]}</option>`).join('')}</select></label>${pre?'':nf('Skręt w stopniach (w lewo z minusem)',`j.sides.${i}.turn`,s.turn)}</div>
+  ${s.ops.map((o,n)=>{const p=`j.sides.${i}.ops.${n}`;return `<div class="op"><div class="row sp"><b>${OP[o.k][0]}</b><button class="txt" data-a="delO" data-i="${i}" data-n="${n}">Usuń</button></div><div class="g2">${nf('Od początku boku, m',p+'.pos',o.pos)}${nf('Szerokość w świetle, m',p+'.w',o.w)}</div>${o.k==='fu'?'':ck('Z napędem',p+'.auto',o.auto)}</div>`}).join('')}
+  <div class="row">${Object.entries({pr:'+ przesuwna',dw:'+ dwuskrzydłowa',fu:'+ furtka'}).map(([k,n])=>`<button data-a="addO" data-i="${i}" data-k="${k}">${n}</button>`).join('')}</div></div>`}).join('')}
+  <div class="row"><button class="go" data-a="addS">Dodaj bok</button><button data-a="close">Domknij działkę</button></div>${ck('Ogrodzenie dookoła, ostatni bok wraca do początku','j.closed',j.closed)}
+  <div class="row"><button data-a="dup">Kopiuj zlecenie</button><button class="txt" data-a="delJ">Usuń zlecenie</button></div>`;
+const tMat=()=>`<h2>Do zamówienia</h2><div id="mat"></div><div><button class="go" data-a="cpM">Kopiuj listę do hurtowni</button></div><h2>Rozkład dla ekipy</h2><div id="runs"></div><p class="mut">Każdy docięty kawałek liczony jest jako cały, bez wykorzystania ścinków. Słupki bram i furtek przyjęto w komplecie z bramą. Przed zamówieniem sprawdź listę z systemem producenta.</p>`;
+const tOf=j=>`<div id="sumy"></div>${S.own&&S.firm.name?'':'<p class="warn">Oferta ma dopisek „wersja robocza”, dopóki w zakładce Cennik i firma nie wpiszesz nazwy firmy i nie potwierdzisz cen.</p>'}
+  <div class="row"><button class="go" data-a="pdf">Oferta PDF</button><button data-a="cpO">Kopiuj treść wiadomości</button><button data-a="cpR">Kopiuj przypomnienie</button></div>
+  <h2>Dodatki</h2>${j.extras.map((e,i)=>`<div class="op"><div class="row sp"><b>${esc(e.n||'Własna pozycja')}</b><button class="txt" data-a="delE" data-i="${i}">Usuń</button></div>${e.own?fld('Nazwa',`j.extras.${i}.n`,e.n):''}<div class="g3">${nf('Ilość, '+esc(e.u),`j.extras.${i}.q`,e.q)}${nf('Cena netto',`j.extras.${i}.s`,e.s)}${nf('Mój koszt',`j.extras.${i}.c`,e.c)}</div></div>`).join('')}
+  <div class="row">${EXTRA.map(k=>`<button data-a="addE" data-k="${k}">+ ${PR0[k][0].replace(' z montażem','').replace(' starego ogrodzenia','').toLowerCase()}</button>`).join('')}<button data-a="addE" data-k="">+ własna pozycja</button></div>
+  <h2>Warunki</h2><div class="g3 k">${fld('Numer','j.no',j.no,'placeholder="1/2027"')}${nf('Rabat, %','j.rabat',j.rabat)}${sel('VAT','j.vat',j.vat,[[23,'23%'],[8,'8%'],[0,'0%']])}${nf('Zaliczka, %','j.zal',j.zal)}${nf('Ważna, dni','j.wazna',j.wazna)}${fld('Termin prac','j.termin',j.termin)}</div>${ck('Pokaż klientowi wszystkie materiały osobno','j.det',j.det)}
+  <button data-a="zys" aria-expanded="${zys}">${zys?'Ukryj mój zarobek':'Pokaż mój zarobek'}</button><div id="zysk"></div>`;
+const tMon=j=>`<h2>Przed wyjazdem i na miejscu</h2><div>${CH.map((c,i)=>`<label class="ck"><input type="checkbox" id="c${i}" data-b="j.check.${i}" ${j.check[i]?'checked':''}>${c}</label>`).join('')}</div><button data-a="cpC">Kopiuj kartę dla ekipy</button>`;
+
+const matRows=c=>c.mats.filter(m=>m.k!=='robota').concat(c.gates);
+const paint=()=>{const j=J();if(!j||v!=='job')return;const c=calc(j),set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
+  $('#ttl').textContent=j.name||'Nowe zlecenie';set('#plan',planSVG(j));
+  set('#nums',[[f(c.total)+' m','obwód z bramami'],[c.posts,'słupków'],[c.bays,j.type==='panel'?'paneli':j.type==='siatka'?'pól siatki':'przęseł'],[zl(c.gross),'brutto'],...(j.closed?[[f(area(j),0)+' m²','powierzchnia']]:[])].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join(''));
+  set('#warn',c.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join(''));
+  set('#mat',`<table><tbody>${matRows(c).map(m=>`<tr><td>${esc(m.n)}</td><td class="n"><b>${f(m.q)}</b> ${m.u}</td></tr>`).join('')}</tbody></table>`);
+  set('#runs',`<table><thead><tr><th>Odcinek</th><th>Podział</th></tr></thead><tbody>${c.runs.map(r=>`<tr><td>Bok ${L(r.i)}, ${f(r.a)}–${f(r.b)} m</td><td>${runTxt(r)}</td></tr>`).join('')}</tbody></table>`);
+  set('#sumy',`<p class="big">${zl(c.gross)}</p><p class="mut">netto ${zl(c.net)}, VAT ${zl(c.vat)}${num(j.zal)?`, zaliczka ${zl(c.gross*num(j.zal)/100)}`:''}</p>`);
+  set('#zysk',zys?`<p><b>${zl(c.net-c.cost)}</b> netto zostaje po kosztach ${zl(c.cost)}${c.net>0?`, czyli ${f((c.net-c.cost)/c.net*100,0)}% ceny`:''}.</p>`:'')};
+const runTxt=r=>Math.abs(r.last-r.sp)<.02?`${r.n} × ${f(r.sp)} m`:(r.n>1?`${r.n-1} × ${f(r.sp)} m + `:'')+`docięty ${f(r.last)} m`;
+const render=()=>{$('#app').innerHTML=v==='job'&&J()?vJob():v==='tropy'?vLeads():v==='cennik'?vSet():vList();document.querySelectorAll('nav button').forEach(b=>{const o=b.dataset.v===(v==='job'?'zlecenia':v);b.className=o?'on':'';b.setAttribute('aria-current',o?'page':'false')});paint()};
+const goto=(x,id)=>{v=x;cur=id??cur;render();scrollTo(0,0);try{history.replaceState(null,'','#'+(x==='job'?'zlecenia':x))}catch(e){}};
+
+/* zapis pól */
+const bind=el=>{const p=el.dataset.b.split('.'),j=J();let o=p.shift()==='S'?S:j;if(!o)return;const last=p.pop();for(const k of p)o=o[k];
+  let x=el.type==='checkbox'?el.checked:el.hasAttribute('data-n')?num(el.value):el.value;if(last==='vat')x=+x;if(el.hasAttribute('data-n')&&last!=='turn')x=Math.max(0,x);if(last==='len')x=Math.min(x,5000);o[last]=x;
+  if(last==='type')j.sp=TY[x][1];if(last==='status'&&x==='Oferta wysłana'){j.next=plus(4);toast('Klient wróci na listę do telefonu za 4 dni.')}
+  if(j)j.upd=Date.now();save()};
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;$('#list').innerHTML=list();return}if(t.dataset.b&&!t.hasAttribute('data-r')){bind(t);paint()}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='fil'){fil=t.value;$('#list').innerHTML=list()}
+  if(t.dataset.b&&t.hasAttribute('data-r')){bind(t);render();$('#'+t.id)?.focus()}
+  if(t.dataset.turn){const s=J().sides[t.dataset.turn];if(t.value==='x')s.x=1;else{delete s.x;s.turn=+t.value}save();render();$('#'+t.id)?.focus()}
+  if(t.id==='imp'&&t.files[0]){try{merge(JSON.parse(await t.files[0].text()))}catch(x){toast('Tego pliku nie da się wczytać. Wybierz kopię z Miarki.')}t.value=''}});
+const san=o=>{const t=x=>String(x??''),j=newJob({id:t(o.id)||uid()});for(const k of['name','phone','addr','next','mont','note','link','termin','no'])j[k]=t(o[k]);for(const k of['h','sp','rabat','zal','wazna','vat','upd'])j[k]=num(o[k]);
+  j.status=ST.includes(o.status)?o.status:'Nowe';j.type=TY[o.type]?o.type:'panel';j.board=!!o.board;j.closed=!!o.closed;j.det=!!o.det;j.check={};for(const k in o.check||{})if(+k>=0)j.check[+k]=!!o.check[k];
+  j.sides=(o.sides||[]).map(s=>({len:Math.min(5000,Math.max(0,num(s.len))),turn:num(s.turn),...(s.x?{x:1}:{}),ops:(s.ops||[]).filter(p=>OP[p.k]).map(p=>({k:p.k,pos:num(p.pos),w:num(p.w),auto:!!p.auto}))}));if(!j.sides.length)j.sides=[{len:10,turn:90,ops:[]}];
+  j.extras=(o.extras||[]).map(e=>({n:t(e.n),u:t(e.u),q:num(e.q),s:num(e.s),c:num(e.c),own:!!e.own}));return j};
+const merge=d=>{if(!Array.isArray(d.jobs))throw 0;Object.assign(S.gone,d.gone);for(const o of d.jobs){const j=san(o),i=S.jobs.findIndex(x=>x.id===j.id);if(i<0)S.jobs.push(j);else if(j.upd>S.jobs[i].upd)S.jobs[i]=j}S.jobs=S.jobs.filter(j=>!S.gone[j.id]);
+  if(d.own&&!S.own){for(const k in PR0)if(d.pr?.[k])S.pr[k]={c:num(d.pr[k].c),s:num(d.pr[k].s)};for(const k in S.set)if(d.set?.[k])S.set[k]=num(d.set[k]);S.own=true}
+  for(const k in S.firm)if(!S.firm[k]&&d.firm?.[k])S.firm[k]=String(d.firm[k]);Object.assign(S.taken,d.taken);save();goto('zlecenia');toast('Kopia wczytana.')};
+
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Skopiowane. Wklej w wiadomość.')}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();toast(ok?'Skopiowane. Wklej w wiadomość.':'Przeglądarka nie pozwoliła skopiować.')}};
+const dl=async(name,blob)=>{try{if(window.claude?.use){const d=await claude.use('downloads');if(!d)return toast('W tym podglądzie nie można pobrać pliku.');await d.save({filename:name,data:blob});return}
+  const F=new File([blob],name,{type:blob.type});if(/Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare?.({files:[F]}))return await navigator.share({files:[F]});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}catch(e){if(e.name!=='AbortError')toast('Plik nie został zapisany.')}};
+const hi=j=>'Dzień dobry,\n\n',sig=()=>[S.firm.name,S.firm.phone&&'tel. '+S.firm.phone].filter(Boolean).join('\n');
+const lines=(j,c)=>{const fen={n:`Ogrodzenie: ${TY[j.type][0].toLowerCase()}, wysokość ${f(num(j.h))} m, z materiałem i montażem`,q:Math.round(c.fence*100)/100,u:'mb',s:c.mats.reduce((t,m)=>t+m.s,0)};return[...(j.det?c.mats:c.fence>0?[fen]:[]),...c.gates,...c.ex]};
+
+/* PDF: strony rysowane na płótnie, zapisane jako JPEG w pliku PDF */
+const pdf=async()=>{const j=J(),c=calc(j),W=1240,H=1754,pages=[],F='Barlow,"Segoe UI",Roboto,sans-serif';let x,y;
+  const page=()=>{const k=document.createElement('canvas');k.width=W;k.height=H;x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);pages.push(k);y=110};
+  const t=(s,X,z=24,b=400,al='left',col='#1f2729')=>{x.font=`${b} ${z}px ${F}`;x.textAlign=al;x.fillStyle=col;x.fillText(s,X,y)};
+  const wrap=(s,w)=>{const o=[];let l='';for(const p of String(s).split(/\s+/)){if(x.measureText(l+' '+p).width>w&&l){o.push(l);l=p}else l=l?l+' '+p:p}o.push(l);return o};
+  const need=h=>{if(y+h>H-90)page()};
+  await document.fonts?.load?.('600 20px Barlow').catch(()=>{});page();
+  t(S.firm.name||'Nazwa firmy',80,34,700);const fr=[S.firm.addr,S.firm.phone&&'tel. '+S.firm.phone,S.firm.mail,S.firm.nip&&'NIP '+S.firm.nip].filter(Boolean);y-=6;fr.forEach(s=>{t(s,W-80,20,400,'right');y+=28});y=Math.max(y,150)+60;
+  t('Oferta'+(j.no?' nr '+j.no:''),80,54,700);if(!S.own||!S.firm.name)t('wersja robocza',W-80,28,600,'right','#c93f08');y+=46;t('z dnia '+pd(today())+(num(j.wazna)?', ważna do '+pd(plus(num(j.wazna))):''),80);y+=44;
+  t(['Dla: '+(j.name||'klienta'),j.addr].filter(Boolean).join(', '),80,24,600);y+=30;
+  try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(planSVG(j,1080,470,0,1));await im.decode();x.drawImage(im,80,y,1080,470)}catch(e){}y+=530;
+  const head=()=>{t('Pozycja',80,20,400,'left','#566265');t('Ilość',900,20,400,'right','#566265');t('Netto',W-80,20,400,'right','#566265');y+=14;x.fillStyle='#1f2729';x.fillRect(80,y,W-160,2);y+=38};head();
+  for(const l of lines(j,c)){x.font=`400 24px ${F}`;const w=wrap(l.n,640);if(y+w.length*32>H-90){page();head()}const y0=y;t(f(l.q)+' '+l.u,900,24,400,'right');t(zl(l.s),W-80,24,400,'right');w.forEach(s=>{t(s,80);y+=32});y=Math.max(y,y0+32);x.fillStyle='#d5dbdb';x.fillRect(80,y-18,W-160,1);y+=16}
+  need(330);y+=20;const r=(a,b,z=24,bo=400)=>{t(a,900,z,bo,'right');t(b,W-80,z,bo,'right');y+=z+16};
+  if(num(j.rabat))r(`Rabat ${f(num(j.rabat))}%`,'-'+zl(c.before-c.net));r('Razem netto',zl(c.net));r(`VAT ${j.vat}%`,zl(c.vat));y+=10;r('Razem brutto',zl(c.gross),34,700);
+  y+=20;if(num(j.zal)){t(`Zaliczka: ${zl(c.gross*num(j.zal)/100)} (${f(num(j.zal))}%)`,80);y+=34}if(j.termin){x.font=`400 24px ${F}`;for(const s of wrap('Termin prac: '+j.termin,W-160)){need(34);t(s,80);y+=34}}
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;const put=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length},obj=(n,d)=>{off[n]=len;put(`${n} 0 obj\n`);[].concat(d).forEach(put);put('\nendobj\n')};
+  put('%PDF-1.4\n');const n=pages.length;obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${n}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+  pages.forEach((k,i)=>{const b=Uint8Array.from(atob(k.toDataURL('image/jpeg',.9).split(',')[1]),z=>z.charCodeAt(0)),a=3+i*3,s='q 595 0 0 842 0 0 cm /I Do Q';obj(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+1} 0 R>>>>/Contents ${a+2} 0 R>>`);obj(a+1,[`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>stream\n`,b,'\nendstream']);obj(a+2,`<</Length ${s.length}>>stream\n${s}\nendstream`)});
+  const xr=len,N=3+n*3;put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+  const nm=(j.name||'klient').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');await dl(`Oferta-${nm}.pdf`,new Blob(parts,{type:'application/pdf'}))};
+
+let armed=0;
+const A={new(){const j=newJob();S.jobs.push(j);tab='pomiar';save();goto('job',j.id);$('#j_name').focus()},open(d){tab='pomiar';goto('job',d.id)},back(){goto('zlecenia')},
+  take(d){const l=LEADS.find(l=>l[3]===d.id),j=newJob({name:l[0],addr:l[0],note:l[1]+'. Termin: '+pd(l[2]),link:l[3],next:today()});S.jobs.push(j);S.taken[l[3]]=1;save();tab='pomiar';goto('job',j.id)},
+  own(){S.own=true;save();render();toast('Ceny potwierdzone.')},exp(){dl(`Miarka-kopia-${today()}.json`,new Blob([JSON.stringify(S)],{type:'application/json'}))},imp(){$('#imp').click()},
+  addS(){const j=J();j.sides.push({len:10,turn:90,ops:[]});upd()},delS(d){J().sides.splice(d.i,1);upd()},
+  close(){const j=J(),g=geo(j);j.closed=true;if(j.sides.length<2)j.closed=false,toast('Najpierw dodaj co najmniej dwa boki.');else if(g.gap>.3){const p=g.pts.at(-1),s=j.sides.at(-1);let a=(Math.atan2(-p[1],-p[0])-g.dirs.at(-1))*180/Math.PI;a=Math.round((((a+180)%360+360)%360-180)*10)/10;s.turn=a;if(TURN.some(t=>t[0]===a))delete s.x;else s.x=1;j.sides.push({len:Math.round(g.gap*100)/100,turn:90,ops:[]});toast('Brakujący bok dodany z wyliczenia. Zmierz go dla pewności.')}upd()},
+  addO(d){const s=J().sides[d.i],w=OP[d.k][1],e=s.ops.reduce((m,o)=>Math.max(m,o.pos+o.w),0);s.ops.push({k:d.k,pos:Math.max(0,Math.min(Math.round((e+1)*100)/100,s.len-w)),w,auto:false});upd()},delO(d){J().sides[d.i].ops.splice(d.n,1);upd()},
+  addE(d){const k=d.k;J().extras.push(k?{n:PR0[k][0],u:PR0[k][1],q:1,s:S.pr[k].s,c:S.pr[k].c}:{n:'',u:'szt.',q:1,s:0,c:0,own:true});upd()},delE(d){J().extras.splice(d.i,1);upd()},
+  dup(){const j=JSON.parse(JSON.stringify(J()));j.id=uid();j.name+=' (kopia)';j.no='';j.check={};j.upd=Date.now();S.jobs.push(j);save();goto('job',j.id);toast('To jest kopia.')},
+  delJ(d,b){if(armed!==cur){armed=cur;b.textContent='Na pewno usunąć? Kliknij jeszcze raz';return}armed=0;S.gone[cur]=1;S.jobs=S.jobs.filter(j=>j.id!==cur);save();goto('zlecenia')},
+  zys(){zys=!zys;render()},pdf,
+  cpM(){const j=J(),c=calc(j);copy(`Dzień dobry, proszę o wycenę i termin dostawy:\n${TY[j.type][0]}, wysokość ${f(num(j.h))} m\n\n`+matRows(c).map(m=>`- ${m.n.replace(' z montażem','')}: ${f(m.q)} ${m.u}`).join('\n')+'\n\n'+sig())},
+  cpO(){const j=J(),c=calc(j);copy(`${hi(j)}po pomiarze przygotowałem wycenę ogrodzenia${j.addr?' ('+j.addr+')':''}.\n\nRazem: ${zl(c.gross)} brutto, ${f(c.total)} m łącznie z bramami.\n${j.termin?'Termin prac: '+j.termin+'.\n':''}${num(j.wazna)?'Oferta jest ważna do '+pd(plus(num(j.wazna)))+'.\n':''}\nW razie pytań proszę dzwonić.\n\n${sig()}`)},
+  cpR(){copy(`${hi()}wracam do wyceny ogrodzenia, którą wysłałem. Czy ma Pan/Pani pytania albo coś trzeba zmienić? Chętnie dopasuję zakres i zarezerwuję termin.\n\n${sig()}`)},
+  cpC(){const j=J(),c=calc(j);copy([`${j.name}, ${j.addr}`,j.phone&&'tel. '+j.phone,j.mont&&'Montaż: '+pd(j.mont),`${TY[j.type][0]}, ${f(num(j.h))} m wysokości, ${c.posts} słupków`,'',...c.runs.map(r=>`Bok ${L(r.i)}, ${f(r.a)}–${f(r.b)} m: ${runTxt(r)}`),...j.sides.flatMap((s,i)=>s.ops.map(o=>`Bok ${L(i)}: ${OP[o.k][0].toLowerCase()} ${f(o.w)} m, od ${f(o.pos)} m${o.auto?', z napędem':''}`)),j.note&&'\n'+j.note].filter(x=>x||x==='').join('\n'))}};
+const upd=()=>{J().upd=Date.now();save();render()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v)goto(d.v);else if(d.t){tab=d.t;render()}else if(d.a)A[d.a](d,b)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['zlecenia','tropy','cennik'].includes(h))goto(h)});
+const start=d=>{if(d?.S?.jobs){S=d.S;v=d.v;cur=d.cur;tab=d.tab}else if(['tropy','cennik'].includes(location.hash.slice(1)))v=location.hash.slice(1);render()};
+const hot=window.claude?.hot;hot?.snapshot(()=>({S,v,cur,tab}));hot?.ready?hot.ready(start):start(hot?.data);
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+}
+</script><button id="inst" hidden style="position:fixed;z-index:8;right:14px;bottom:76px;background:#1f2729;color:#fff;border:1px solid #fff">Zainstaluj aplikację</button>
+<script>
+{const b=document.getElementById('inst');let e=null;addEventListener('beforeinstallprompt',x=>{x.preventDefault();e=x;b.hidden=false});b.onclick=()=>{b.hidden=true;e?.prompt();e=null};addEventListener('appinstalled',()=>b.hidden=true);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body></html>
